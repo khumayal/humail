@@ -1,0 +1,245 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>I love you Mr Romeo — Neon Card</title>
+
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(ellipse at center, #0b0f1a 0%, #05060a 60%);
+      color:#fff;
+      display:flex;align-items:center;justify-content:center;
+      overflow:hidden;
+    }
+
+    .card{
+      position:relative;
+      width:min(920px,92vw);
+      height:min(560px,68vh);
+      border-radius:20px;
+      padding:40px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      backdrop-filter: blur(6px) saturate(120%);
+      -webkit-backdrop-filter: blur(6px) saturate(120%);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 80px rgba(255,0,128,0.03) inset;
+      overflow:hidden;
+      border: 3px solid rgba(255,0,180,0.6);
+      animation: borderGlow 4s linear infinite;
+    }
+
+    @keyframes borderGlow {
+      0% { box-shadow: 0 0 10px #ff00a0, 0 0 20px #ff00a0; }
+      50% { box-shadow: 0 0 25px #ff33cc, 0 0 50px #ff33cc; }
+      100% { box-shadow: 0 0 10px #ff00a0, 0 0 20px #ff00a0; }
+    }
+
+    .neon-wrap{position:relative;z-index:6;text-align:center}
+
+    .neon{
+      font-weight: bold;
+      font-size: clamp(36px, 8vw, 100px);
+      letter-spacing: 2px;
+      color:#fff;
+      display:inline-block;
+      padding:8px 18px;
+    }
+
+    .neon .main{
+      color:#ffd6ff;
+      text-shadow:
+        0 0 6px rgba(255,255,255,0.9),
+        0 0 14px rgba(255,128,200,0.8),
+        0 0 28px rgba(220,0,160,0.7),
+        0 0 48px rgba(160,0,200,0.45);
+      animation: flicker 3.6s infinite;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity:1; }
+      4% { opacity:0.85 }
+      6% { opacity:1 }
+      7% { opacity:0.6; text-shadow:none }
+      8% { opacity:1 }
+      55% { opacity:0.95 }
+    }
+
+    .sub{
+      margin-top:12px;font-weight:bold;letter-spacing:1.4px;color:rgba(255,255,255,0.85);
+      font-size:clamp(14px,1.6vw,20px);
+      border-right: 2px solid #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 6s steps(40,end) forwards;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    .particles{position:absolute;inset:0;pointer-events:none;z-index:2}
+
+    .heart{
+      position:absolute;bottom:15%;left:12%;width:36px;height:36px;
+      transform-origin:center bottom;opacity:0.98;
+      animation: floatUp 6s linear infinite;
+      filter: drop-shadow(0 8px 20px rgba(255,0,160,0.16));
+    }
+    .heart svg{width:100%;height:100%;display:block}
+
+    .heart:nth-child(1){left:12%;animation-delay:0s;}
+    .heart:nth-child(2){left:28%;bottom:8%;width:28px;height:28px;animation-delay:1.6s;animation-duration:5.6s}
+    .heart:nth-child(3){left:68%;bottom:12%;width:42px;height:42px;animation-delay:0.4s;animation-duration:7.2s}
+    .heart:nth-child(4){left:82%;bottom:20%;width:30px;height:30px;animation-delay:2.1s;animation-duration:6.6s}
+
+    @keyframes floatUp{
+      0%{ transform: translateY(0) scale(.98) rotate(-6deg); opacity:0 }
+      6%{ opacity:1 }
+      50%{ transform: translateY(-42vh) scale(1.06) rotate(6deg) }
+      100%{ transform: translateY(-86vh) scale(.88) rotate(12deg); opacity:0 }
+    }
+
+    /* Shooting stars */
+    .shooting-star {
+      position: absolute;
+      width: 2px;
+      height: 100px;
+      background: linear-gradient(-45deg, white, transparent);
+      opacity: 0.8;
+      transform: rotate(45deg);
+      animation: shoot 5s linear infinite;
+    }
+
+    .shooting-star:nth-child(1){ top:10%; left:80%; animation-delay:1s; }
+    .shooting-star:nth-child(2){ top:30%; left:60%; animation-delay:3s; }
+    .shooting-star:nth-child(3){ top:50%; left:90%; animation-delay:5s; }
+
+    @keyframes shoot {
+      0% { transform: translateX(0) translateY(0) rotate(45deg); opacity:1; }
+      100% { transform: translateX(-300px) translateY(300px) rotate(45deg); opacity:0; }
+    }
+
+    /* Neon button */
+    .neon-btn{
+      margin-top:25px;
+      padding:12px 26px;
+      font-size:18px;
+      font-weight:bold;
+      color:#fff;
+      background:transparent;
+      border:2px solid #ff33cc;
+      border-radius:12px;
+      cursor:pointer;
+      text-shadow:0 0 6px #ff66cc;
+      box-shadow:0 0 10px #ff33cc,0 0 20px #ff33cc inset;
+      transition:0.3s;
+    }
+    .neon-btn:hover{
+      box-shadow:0 0 20px #ff33cc,0 0 40px #ff33cc inset;
+    }
+
+    /* Modal popup */
+    .modal{
+      position:fixed;inset:0;background:rgba(0,0,0,0.6);
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;visibility:hidden;transition:0.3s;z-index:999;
+    }
+    .modal.active{opacity:1;visibility:visible;}
+
+    .modal-content{
+      background:#111;
+      padding:20px 30px;
+      border-radius:16px;
+      border:2px solid #ff33cc;
+      box-shadow:0 0 20px #ff33cc;
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop{
+      0%{transform:scale(0.6);opacity:0}
+      100%{transform:scale(1);opacity:1}
+    }
+
+    .modal-content h2{
+      margin-bottom:12px;color:#ffccff;text-align:center
+    }
+    .modal-content input{
+      width:100%;padding:10px;margin-bottom:12px;border:none;border-radius:8px;outline:none;
+    }
+    .modal-content button{
+      padding:8px 20px;border:none;border-radius:8px;cursor:pointer;font-weight:bold;
+      background:#ff33cc;color:#fff;box-shadow:0 0 12px #ff33cc;
+    }
+
+    .badge{
+      position:absolute;right:22px;bottom:18px;padding:10px 16px;border-radius:14px;background:linear-gradient(135deg, rgba(255,0,140,0.12), rgba(0,0,0,0.08));
+      border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(4px);font-size:13px;color:#ffd6ff;z-index:7;font-weight:bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="neon-wrap">
+      <h1 class="neon" aria-label="I love you Mr Romeo">
+        <span class="main">I love you <span style="color:#ff8ac3;">Mr&nbsp;Romeo</span></span>
+      </h1>
+      <div class="sub">For the moonlit nights and the secret smiles ✨</div>
+    </div>
+
+    <button class="neon-btn" onclick="openModal()">Click Me </button>
+
+    <div class="particles" aria-hidden="true">
+      <div class="heart">
+        <svg viewBox="0 0 32 29" fill="#ff7abf"><path d="M23.6 2.6c-2.8 0-4.9 1.8-5.6 3.3-.7-1.5-2.8-3.3-5.6-3.3C6.2 2.6 3 6 3 10.6c0 7.1 14.6 14.8 14.6 14.8S32 17.7 32 10.6C32 6 28.6 2.6 23.6 2.6z"/></svg>
+      </div>
+      <div class="heart">
+        <svg viewBox="0 0 32 29" fill="#ff9acc"><path d="M23.6 2.6c-2.8 0-4.9 1.8-5.6 3.3-.7-1.5-2.8-3.3-5.6-3.3C6.2 2.6 3 6 3 10.6c0 7.1 14.6 14.8 14.6 14.8S32 17.7 32 10.6C32 6 28.6 2.6 23.6 2.6z"/></svg>
+      </div>
+      <div class="heart">
+        <svg viewBox="0 0 32 29" fill="#ff5aa8"><path d="M23.6 2.6c-2.8 0-4.9 1.8-5.6 3.3-.7-1.5-2.8-3.3-5.6-3.3C6.2 2.6 3 6 3 10.6c0 7.1 14.6 14.8 14.6 14.8S32 17.7 32 10.6C32 6 28.6 2.6 23.6 2.6z"/></svg>
+      </div>
+      <div class="heart">
+        <svg viewBox="0 0 32 29" fill="#ff83c6"><path d="M23.6 2.6c-2.8 0-4.9 1.8-5.6 3.3-.7-1.5-2.8-3.3-5.6-3.3C6.2 2.6 3 6 3 10.6c0 7.1 14.6 14.8 14.6 14.8S32 17.7 32 10.6C32 6 28.6 2.6 23.6 2.6z"/></svg>
+      </div>
+      <div class="shooting-star"></div>
+      <div class="shooting-star"></div>
+      <div class="shooting-star"></div>
+    </div>
+
+    <div class="badge">Made by ur love ♥ — Neon vibes</div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="myModal">
+    <div class="modal-content">
+      <h2>Your Answer ✨</h2>
+      <input type="text" id="userInput" placeholder="Type something..." />
+      <button onclick="submitAnswer()">Submit</button>
+      <button onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(){
+      document.getElementById('myModal').classList.add('active');
+    }
+    function closeModal(){
+      document.getElementById('myModal').classList.remove('active');
+    }
+    function submitAnswer(){
+      let val=document.getElementById('userInput').value;
+      if(val){
+        alert("You typed: " + val);
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
